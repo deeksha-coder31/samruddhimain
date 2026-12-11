@@ -1,5 +1,6 @@
 // One continuous motion page. The menu scrolls to a section; product details open on their own page.
 import { CONTACT, INFO, TRADE, FISH, slug } from "./data.js";
+import { openPlot } from "./plot.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -187,7 +188,7 @@ app.addEventListener("keydown", e => { const c = e.target.closest?.("[data-plot]
 // ---------- clicks and forms ----------
 app.addEventListener("click", e => {
   const pl = e.target.closest("[data-plot]");
-  if (pl) { import("./plot.js").then(m => m.openPlot(pl.dataset.plot, pl.dataset.sub)); return; }
+  if (pl) { openPlot(pl.dataset.plot, pl.dataset.sub); return; }
   const b = e.target.closest("[data-v]");
   if (!b) return;
   const v = $("video", b.closest(".film"));
