@@ -1,50 +1,74 @@
-// Full-screen "watch it being built" viewer. The film is scrubbed by scrolling (or by pressing Play).
+// Full-screen "watch it being built" viewer. The construction film plays behind the page and is scrubbed by scrolling;
+// each stage brings up its own short explanation (like a guided tour). Press Play to let it run on its own.
+const FILM = "film/plot-build.mp4";
 const STAGES = [
-  [0, "Open land, ready for development"], [0.16, "Survey and plot boundaries marked"], [0.32, "Roads and avenues laid"],
-  [0.48, "Park, trees and entrance gate"], [0.62, "Foundations begin on every plot"], [0.76, "Homes rise across the layout"],
-  [0.9, "Finishing, gardens and lights"], [0.985, "A complete gated community"],
+  [0, "The land", "Every layout begins as open land, chosen for its location and road access."],
+  [0.12, "Survey and plot marking", "The site is surveyed and divided into equal, clearly marked plots with proper boundary lines."],
+  [0.3, "Roads and avenues", "Wide internal roads are laid and lined with trees, so every plot opens onto a road."],
+  [0.46, "Park and entrance", "A central park, pathways and a gated entrance give the layout its character."],
+  [0.6, "Plots ready to build", "Marked, levelled and connected to the roads: each plot is ready for its owner to build on."],
+  [0.74, "Homes rise", "Owners build on their plots and the layout begins to fill with homes."],
+  [0.89, "A living community", "The finished layout: a gated neighbourhood of homes around its own park."],
 ];
-const fileFor = n => "film/plot-" + n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".mp4";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 export function openPlot(name, sub) {
   if (document.querySelector(".plotv")) return;
   const el = document.createElement("div");
   el.className = "plotv";
-  el.innerHTML = `<video muted playsinline preload="auto" src="${fileFor(name)}"></video>
+  el.innerHTML = `<video muted playsinline preload="auto" src="${FILM}"></video>
     <div class="plotv-veil"></div>
-    <header><div><small>${sub || "Project"}</small><h2>${name}</h2></div><button type="button" class="plotv-x" aria-label="Close">×</button></header>
-    <div class="plotv-info"><b class="plotv-n">01</b><div><em class="plotv-s"></em><p>Scroll to watch your plot being built</p></div></div>
+    <header><div><small>${esc(sub || "Project")}</small><h2>${esc(name)}</h2></div><button type="button" class="plotv-x" aria-label="Close">×</button></header>
+    <ol class="plotv-dots" aria-hidden="true">${STAGES.map(() => "<li></li>").join("")}</ol>
+    <div class="plotv-panel"><b class="plotv-n">01</b><div><small class="plotv-k"></small><h3 class="plotv-s"></h3><p class="plotv-d"></p></div></div>
+    <div class="plotv-hint">Scroll to build</div>
     <div class="plotv-bar"><button type="button" class="plotv-play">Play</button><input type="range" min="0" max="1000" value="0" aria-label="Construction progress"><span class="plotv-pct">0%</span></div>
     <div class="plotv-scroll"><div></div></div>`;
   document.body.append(el);
   document.documentElement.classList.add("plotv-open");
-  const v = el.querySelector("video"), sc = el.querySelector(".plotv-scroll"), rg = el.querySelector("input"),
-    sEl = el.querySelector(".plotv-s"), nEl = el.querySelector(".plotv-n"), pc = el.querySelector(".plotv-pct"), pb = el.querySelector(".plotv-play");
-  let p = 0, shown = -1, raf = 0, auto = false, last = 0;
-  v.addEventListener("error", () => { if (!v.dataset.fb) { v.dataset.fb = 1; v.src = "film/plot-manipal-kapu.mp4"; } }, { once: false });
+  const $ = q => el.querySelector(q);
+  const v = $("video"), sc = $(".plotv-scroll"), rg = $("input"), panel = $(".plotv-panel"), hint = $(".plotv-hint"),
+    nEl = $(".plotv-n"), kEl = $(".plotv-k"), sEl = $(".plotv-s"), dEl = $(".plotv-d"), pc = $(".plotv-pct"), pb = $(".plotv-play"),
+    dots = [...el.querySelectorAll(".plotv-dots li")];
+  let p = 0, idx = -1, raf = 0, auto = false, last = 0;
   const apply = () => {
     p = Math.min(1, Math.max(0, p));
     if (v.duration) { const t = p * (v.duration - 0.05); if (Math.abs(v.currentTime - t) > 0.02) v.currentTime = t; }
     let i = 0; STAGES.forEach(([a], k) => { if (p >= a) i = k; });
-    sEl.textContent = STAGES[i][1]; nEl.textContent = String(i + 1).padStart(2, "0");
+    if (i !== idx) {
+      idx = i;
+      panel.classList.remove("in"); void panel.offsetWidth;
+      nEl.textContent = String(i + 1).padStart(2, "0");
+      kEl.textContent = `Stage ${i + 1} of ${STAGES.length}`;
+      sEl.textContent = STAGES[i][1]; dEl.textContent = STAGES[i][2];
+      panel.classList.add("in");
+      dots.forEach((d, k) => d.classList.toggle("on", k <= i));
+    }
+    hint.style.opacity = p > 0.04 ? 0 : 1;
     pc.textContent = Math.round(p * 100) + "%"; rg.value = Math.round(p * 1000);
   };
   const setScroll = () => { sc.scrollTop = p * (sc.scrollHeight - sc.clientHeight); };
+  const stopAuto = () => { auto = false; pb.textContent = p >= 1 ? "Replay" : "Play"; };
   sc.addEventListener("scroll", () => { if (auto) return; p = sc.scrollTop / Math.max(1, sc.scrollHeight - sc.clientHeight); apply(); });
-  rg.addEventListener("input", () => { auto = false; pb.textContent = "Play"; p = rg.value / 1000; setScroll(); apply(); });
+  ["wheel", "touchstart", "pointerdown"].forEach(ev => sc.addEventListener(ev, () => { if (auto) stopAuto(); }, { passive: true }));
+  rg.addEventListener("input", () => { stopAuto(); p = rg.value / 1000; setScroll(); apply(); });
   const tick = ts => {
     raf = requestAnimationFrame(tick);
     if (!auto) return;
-    const dt = last ? (ts - last) / 1000 : 0; last = ts;
-    p += dt / 16; if (p >= 1) { p = 1; auto = false; pb.textContent = "Replay"; }
+    const dt = last ? Math.min(0.1, (ts - last) / 1000) : 0; last = ts;
+    p += dt / 26; if (p >= 1) { p = 1; stopAuto(); }
     setScroll(); apply();
   };
-  pb.onclick = () => { if (p >= 1) p = 0; auto = !auto; last = 0; pb.textContent = auto ? "Pause" : "Play"; };
+  pb.onclick = () => { if (auto) { stopAuto(); return; } if (p >= 1) p = 0; auto = true; last = 0; pb.textContent = "Pause"; };
   v.addEventListener("loadedmetadata", apply);
   const close = () => { cancelAnimationFrame(raf); el.remove(); document.documentElement.classList.remove("plotv-open"); removeEventListener("keydown", key); };
-  const key = e => { if (e.key === "Escape") close(); };
+  const key = e => {
+    if (e.key === "Escape") close();
+    else if (["ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); stopAuto(); p = Math.min(1, p + 0.06); setScroll(); apply(); }
+    else if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); stopAuto(); p = Math.max(0, p - 0.06); setScroll(); apply(); }
+  };
   addEventListener("keydown", key);
-  el.querySelector(".plotv-x").onclick = close;
+  $(".plotv-x").onclick = close;
   apply(); raf = requestAnimationFrame(tick);
-  setTimeout(() => { auto = true; pb.textContent = "Pause"; }, 600);
+  setTimeout(() => { if (p === 0) { auto = true; pb.textContent = "Pause"; } }, 900);
 }
