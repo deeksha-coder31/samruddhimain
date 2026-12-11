@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07080b" />
+<title>Samruddhi Infra — Infrastructure · Global Trade · Fisheries</title>
+<meta name="description" content="Samruddhi Infra is a diversified business platform across infrastructure, exports and imports, fisheries trading and gold & copper imports. Building value, brick by brick." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080b'/%3E%3Cpath d='M9 25V12l7-3v16M16 14l7 3v8M7 25h18' stroke='%23e9b44c' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <script type="module" src="./src/entry.js"></script>
+  
+</head>
+<body>
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5l8-3v19M12 9l8 3v9M2 21h20M8 8v.01M8 12v.01M8 16v.01M16 15v.01M16 18v.01"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24"><path d="M3 12c3-5 9-6 13-3l5-3v12l-5-3c-4 3-10 2-13-3z"/><circle cx="8" cy="11" r=".7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M2 12l4-4 4 1 3-2 4 3 5-1M2 12l5 5 2-1 2 2 2-2 2 1 5-5M13 7l-3 3a2 2 0 003 2"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5a3 3 0 010 6M18 14c2 .7 3.5 2.7 3.5 6"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 11 9 4 20 4c0 10-6 16-14 15zM5 19c3-5 6-8 10-10"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.5 7l17 10M3.5 17l17-10M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6zM14 2v5h5M9 12h7M9 16h7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3 3 7 3s7-1.3 7-3v-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<div id="stage" aria-hidden="true"><canvas id="cv"></canvas><div class="veil"></div></div>
+<div id="loader" role="status"><div class="ld-name">Samruddhi <span>Infra</span></div><div class="ld-bar"><i id="ld-fill"></i></div></div>
+<header id="hud">
+ <a href="#home" class="brand" aria-label="Samruddhi Infra — home"><svg viewBox="0 0 24 24" class="ico brand-ico"><use href="#i-building"/></svg><span class="brand-t">Samruddhi<small>INFRA</small></span></a>
+ <nav class="links" aria-label="Primary"><a href="#pillars">Pillars</a><a href="#trade">Trade</a><a href="#fisheries">Fisheries</a><a href="#metals">Metals</a><a href="#rewards">Rewards</a><a href="#projects">Projects</a></nav>
+ <a href="#contact" class="cta nav-cta">Enquire</a>
+ <button id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+</header>
+<nav id="tabs" aria-label="Sections"><a href="#home" data-k="0">Home</a><a href="#trade" data-k="1">Trade</a><a href="#fisheries" data-k="2">Fisheries</a><a href="#metals" data-k="3">Gold &amp; Copper</a><a href="#rewards" data-k="4">Rewards</a><a href="#projects" data-k="5">Projects</a><a href="#contact" data-k="6">Contact</a></nav>
+<div id="sheet" aria-hidden="true"><a href="#pillars">Core pillars</a><a href="#trade">Global trade</a><a href="#fisheries">Fisheries</a><a href="#metals">Gold &amp; copper</a><a href="#rewards">Income &amp; rewards</a><a href="#projects">Ongoing projects</a><a href="#contact" class="cta">Enquire now</a></div>
+<div id="coord" aria-hidden="true"><span class="dot"></span><div><b id="cplace">Bengaluru, Karnataka</b><small id="cxy">12.9716° N · 77.5946° E</small></div></div>
+<div id="bar" aria-hidden="true"><i id="barfill"></i></div>
+<div id="dots" aria-hidden="true"><i data-k="0"></i><i data-k="1"></i><i data-k="2"></i><i data-k="3"></i><i data-k="4"></i><i data-k="5"></i><i data-k="6"></i></div>
+<main>
+<section class="chap" id="home" data-n="0"><div class="beat hero"><div class="wrap"><p class="eyebrow reveal">Company profile</p>
+ <h1 class="mega" aria-label="Samruddhi Infra"><span class="ln"><span>Samruddhi</span></span><span class="ln"><span><em>Infra</em></span></span></h1>
+ <p class="tagline reveal">Building value, brick by brick.</p>
+ <p class="lede reveal">A diversified business platform across infrastructure, exports &amp; imports and fisheries trading — brought together under one growth-oriented identity, with strong partnerships, disciplined execution and long-term value creation.</p>
+ <div class="btns reveal"><a href="#pillars" class="cta">Explore the platform <svg class="ico"><use href="#i-arrow"/></svg></a><a href="#rewards" class="ghost">Income &amp; rewards</a></div></div></div><div class="marq" aria-hidden="true"><div><span>Infrastructure</span><span>Exports</span><span>Imports</span><span>Fisheries</span><span>Gold</span><span>Copper</span><span>Infrastructure</span><span>Exports</span><span>Imports</span><span>Fisheries</span><span>Gold</span><span>Copper</span></div></div><div class="beat glass" id="pillars"><div class="wrap"><p class="eyebrow reveal">Core business pillars</p>
+ <h2 class="t1"><span class="ln"><span>Three pillars.</span></span><span class="ln"><span><em>One foundation.</em></span></span></h2>
+ <ol class="rows big">
+ <li class="reveal"><i>01</i><b>Infrastructure</b><span>Development and value creation across infrastructure projects.</span></li>
+ <li class="reveal"><i>02</i><b>Global Trade</b><span>Exports, imports and strategic partnerships to connect markets worldwide.</span></li>
+ <li class="reveal"><i>03</i><b>Fisheries</b><span>Marine and seafood trading with a focus on quality and sustainable growth.</span></li></ol>
+ <p class="banner reveal">Strong foundations. Brighter tomorrows.</p></div></div></section><section class="chap" id="trade" data-n="1"><div class="beat "><div class="wrap"><p class="eyebrow reveal">Exports &amp; imports</p>
+ <h2 class="t1"><span class="ln"><span>Connecting markets.</span></span><span class="ln"><span><em>Creating opportunities.</em></span></span></h2>
+ <p class="lede reveal">Samruddhi Infra trades and exports top cultivation organic products across the globe through structured sourcing, quality control, logistics planning and reliable delivery.</p></div></div><div class="beat glass"><div class="wrap"><p class="eyebrow reveal">Agricultural &amp; horticultural goods</p>
+ <ol class="rows "><li class="reveal"><i>01</i><b>Coffee and spices</b><span>Kodagu, Chikmagalur, Hassan</span></li><li class="reveal"><i>02</i><b>Silk and sandalwood products</b><span>Mysuru</span></li><li class="reveal"><i>03</i><b>Sugar</b><span>Bagalkote, Belagavi</span></li><li class="reveal"><i>04</i><b>Cashew and marine products</b><span>Mangaluru and coastal districts</span></li></ol>
+ <p class="eyebrow reveal sp">Major goods export ports in India</p>
+ <ol class="rows mini"><li class="reveal"><i>01</i><b>New Mangalore Port</b><span>Panambur, Mangaluru</span></li><li class="reveal"><i>02</i><b>JNPT / Nhava Sheva</b><span>Navi Mumbai</span></li><li class="reveal"><i>03</i><b>Chennai Port</b><span>Chennai, Tamil Nadu</span></li><li class="reveal"><i>04</i><b>Mormugao Port</b><span>Goa</span></li></ol></div></div></section><section class="chap" id="fisheries" data-n="2"><div class="beat "><div class="wrap"><p class="eyebrow reveal">Fisheries trading</p>
+ <h2 class="t1"><span class="ln"><span>From ocean</span></span><span class="ln"><span><em>to opportunity.</em></span></span></h2>
+ <p class="lede reveal">Samruddhi Infra trades seafood daily in major fishing harbours, focusing on buy and sell trading of marine and seafood products — with responsible sourcing, efficient handling, freshness, quality, hygiene and a dependable supply chain for domestic and international markets.</p></div></div><div class="beat glass"><div class="wrap"><p class="eyebrow reveal">The catch</p>
+ <ol class="rows "><li class="reveal"><i>01</i><b>Fresh fish</b><span></span></li><li class="reveal"><i>02</i><b>Shrimp &amp; prawns</b><span></span></li><li class="reveal"><i>03</i><b>Squid &amp; octopus</b><span></span></li><li class="reveal"><i>04</i><b>Shellfish</b><span></span></li></ol>
+ <p class="eyebrow reveal sp">We trade every day in top fishing ports · buy &amp; sell</p>
+ <ol class="rows mini"><li class="reveal"><i>01</i><b>Malpe Fishing Harbour</b><span>Udupi, Karnataka</span></li><li class="reveal"><i>02</i><b>Mangalore Fishing Harbour</b><span>Mangaluru, Karnataka</span></li><li class="reveal"><i>03</i><b>Royapuram Fishing Harbour</b><span>Chennai, Tamil Nadu</span></li><li class="reveal"><i>04</i><b>Visakhapatnam Fishing Harbour</b><span>Andhra Pradesh</span></li></ol></div></div></section><section class="chap" id="metals" data-n="3"><div class="beat "><div class="wrap"><p class="eyebrow reveal">Gold &amp; copper imports</p>
+ <h2 class="t1"><span class="ln"><span>Trusted sourcing.</span></span><span class="ln"><span><em>Secure handling.</em></span></span></h2>
+ <p class="lede reveal">Samruddhi Infra supports gold and copper imports through dependable sourcing, compliance coordination, quality-focused handling, documentation support and timely delivery.</p></div></div><div class="beat glass"><div class="wrap"><div class="two">
+ <div><p class="eyebrow reveal">Gold imports</p><h2 class="t2"><span class="ln"><span>Fine gold,</span></span><span class="ln"><span><em>999.9 purity.</em></span></span></h2>
+ <ul class="checks"><li class="reveal"><svg class="ico"><use href="#i-coins"/></svg>Sourced from trusted global markets</li><li class="reveal"><svg class="ico"><use href="#i-award"/></svg>High purity and certified supply</li><li class="reveal"><svg class="ico"><use href="#i-lock"/></svg>Secure handling and storage</li><li class="reveal"><svg class="ico"><use href="#i-doc"/></svg>End-to-end documentation support</li></ul></div>
+ <div class="cu"><p class="eyebrow reveal">Copper imports</p><h2 class="t2"><span class="ln"><span>Cathodes, billets,</span></span><span class="ln"><span><em>rods &amp; more.</em></span></span></h2>
+ <ul class="checks"><li class="reveal"><svg class="ico"><use href="#i-coins"/></svg>Cathodes, billets, rods and other copper products</li><li class="reveal"><svg class="ico"><use href="#i-award"/></svg>Quality-focused sourcing</li><li class="reveal"><svg class="ico"><use href="#i-doc"/></svg>Compliance and documentation coordination</li><li class="reveal"><svg class="ico"><use href="#i-box"/></svg>Reliable supply for industry needs</li></ul></div></div></div></div><div class="beat glass"><div class="wrap"><p class="eyebrow reveal">Major import hubs in India</p>
+ <ol class="rows mini"><li class="reveal"><i>01</i><b>Mumbai Port</b><span>Maharashtra</span></li><li class="reveal"><i>02</i><b>Chennai Port</b><span>Tamil Nadu</span></li><li class="reveal"><i>03</i><b>Mundra Port</b><span>Gujarat</span></li><li class="reveal"><i>04</i><b>Kolkata Port</b><span>West Bengal</span></li></ol>
+ <p class="banner reveal">Precious metals. Reliable sourcing.</p></div></div></section><section class="chap" id="rewards" data-n="4"><div class="beat "><div class="wrap"><p class="eyebrow reveal">Income and awards &amp; rewards</p>
+ <h2 class="t1"><span class="ln"><span>Rewarding people.</span></span><span class="ln"><span><em>Building bigger tomorrows.</em></span></span></h2>
+ <div class="stats"><div class="stat reveal"><b><span data-count="5">5</span>%</b><span>Referral income</span><small>One time</small></div><div class="stat reveal"><b><span data-count="3">3</span>%</b><span>Return on investment</span><small>Monthly</small></div></div></div></div><div class="beat glass"><div class="wrap"><p class="eyebrow reveal">Joining packages</p>
+ <div class="packs"><div class="pack reveal"><b>5 Lakh</b></div><div class="pack reveal"><b>10 Lakh</b></div></div>
+ <p class="note reveal">Only 5 Lakh and 10 Lakh packages available. No other packages.</p>
+ <p class="eyebrow reveal sp">Awards and rewards</p><div class="tiers"><article class="tier silver reveal"><h3>Silver</h3><p>10 Members with 10 Lakh<br>20 Members with 5 Lakh</p><em>Dubai trip for 4 days with office visit</em></article><article class="tier gold reveal"><h3>Gold</h3><p>50 Members with 10 Lakh<br>100 Members with 5 Lakh</p><em>Innova Crysta — fully paid car</em></article><article class="tier platinum reveal"><h3>Platinum</h3><p>100 Members with 10 Lakh<br>200 Members with 5 Lakh</p><em>Fortuner — fully paid car</em></article><article class="tier diamond reveal"><h3>Diamond</h3><p>200 Members with 10 Lakh<br>400 Members with 5 Lakh</p><em>Mercedes Benz — fully paid</em></article></div>
+ <p class="banner reveal">Strong people. Greater rewards. A brighter tomorrow.</p></div></div></section><section class="chap" id="projects" data-n="5"><div class="beat "><div class="wrap"><p class="eyebrow reveal">Ongoing projects</p>
+ <h2 class="t1"><span class="ln"><span>Current developments</span></span><span class="ln"><span><em>shaping future communities.</em></span></span></h2>
+ <p class="lede reveal">Our key developments across Karnataka — townships and plot developments designed for a brighter tomorrow.</p></div></div><div class="beat glass"><div class="wrap"><ol class="rows big">
+ <li class="reveal"><i>01</i><b>Manipal, Kapu</b><span>Township project · Udupi District</span></li>
+ <li class="reveal"><i>02</i><b>Hijemadi</b><span>Township project · Mangalore Highway</span></li>
+ <li class="reveal"><i>03</i><b>Mysuru</b><span>Plots development · Karnataka</span></li>
+ <li class="reveal"><i>04</i><b>Bangalore</b><span>Plots development · Near Airport</span></li></ol></div></div></section><section class="chap" id="contact" data-n="6"><div class="beat end"><div class="wrap"><p class="eyebrow reveal">Get in touch</p>
+ <h2 class="t1"><span class="ln"><span>Strong foundations.</span></span><span class="ln"><span><em>Brighter tomorrows.</em></span></span></h2>
+ <form id="enq" class="form reveal" novalidate>
+ <label>Your name<input name="name" autocomplete="name" required placeholder="Full name" /></label>
+ <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+91" /></label>
+ <label>Interested in<select name="topic"><option>5 Lakh joining package</option><option>10 Lakh joining package</option><option>Projects &amp; plots</option><option>Exports &amp; imports</option><option>Fisheries trading</option><option>Gold &amp; copper imports</option></select></label>
+ <button class="cta" type="submit">Send enquiry <svg class="ico"><use href="#i-arrow"/></svg></button>
+ <p class="form-ok" id="form-ok" role="status" hidden>Thank you — our team will contact you shortly.</p></form>
+ <footer class="foot"><div class="wm">Samruddhi <span>Infra</span></div><p>© <span id="yr">2026</span> Samruddhi Infra. A premium platform for business growth across multiple sectors.</p></footer></div></div></section>
+</main>
+<div id="enqm" aria-hidden="true"><div class="em-back"></div><form class="em-card" id="enq2" novalidate>
+<button type="button" class="em-x" aria-label="Close">×</button>
+<p class="eyebrow">Enquire</p><h3 id="em-item">Your enquiry</h3>
+<label>Your name<input name="name" autocomplete="name" placeholder="Full name" required></label>
+<label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91" required></label>
+<button class="cta" type="submit">Send enquiry</button><p class="form-ok" id="em-ok" hidden>Thank you — our team will contact you shortly.</p></form></div>
+</body>
+</html>

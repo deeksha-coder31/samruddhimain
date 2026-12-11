@@ -1,0 +1,15 @@
+.bot{position:fixed;z-index:80;right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
+.bot-btn{padding:14px 22px;border:0;border-radius:999px;background:linear-gradient(135deg,#ffe3a0,#e9b44c 60%,#c28f2f);color:#1b1203;font-weight:700;cursor:pointer;box-shadow:0 10px 30px -8px #000}
+.bot-box{display:none;flex-direction:column;width:min(360px,calc(100vw - 32px));height:min(480px,70svh);background:#0e1017;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.bot.open .bot-box{display:flex}.bot.open .bot-btn{display:none}
+.bot header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700}
+.bot header button{background:none;border:0;font-size:1.6rem;cursor:pointer}
+.bot-log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:85%;padding:10px 12px;border-radius:14px;font-size:.9rem;white-space:pre-line}
+.msg.it{background:#ffffff10;align-self:flex-start}.msg.me{background:#e9b44c;color:#1b1203;align-self:flex-end}
+.msg a{display:block;margin-top:6px;color:var(--gold2);font-weight:700}
+.bot-chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px}
+.bot-chips button{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--gold);background:none;font-size:.78rem;cursor:pointer}
+.bot form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.bot input{flex:1;min-width:0;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#07080b}
+.bot form button{border:0;border-radius:12px;background:#e9b44c;color:#1b1203;font-weight:700;padding:0 14px;cursor:pointer}
