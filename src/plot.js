@@ -1,74 +1,64 @@
-// Full-screen "watch it being built" viewer. The construction film plays behind the page and is scrubbed by scrolling;
-// each stage brings up its own short explanation (like a guided tour). Press Play to let it run on its own.
+// Project page: the layout is "constructed" in the background as you scroll (land -> plots -> roads -> park -> homes),
+// while the details of the project scroll past in front. No player controls: scrolling is the only control.
 const FILM = "film/plot-build.mp4";
-const STAGES = [
-  [0, "The land", "Every layout begins as open land, chosen for its location and road access."],
-  [0.12, "Survey and plot marking", "The site is surveyed and divided into equal, clearly marked plots with proper boundary lines."],
-  [0.3, "Roads and avenues", "Wide internal roads are laid and lined with trees, so every plot opens onto a road."],
-  [0.46, "Park and entrance", "A central park, pathways and a gated entrance give the layout its character."],
-  [0.6, "Plots ready to build", "Marked, levelled and connected to the roads: each plot is ready for its owner to build on."],
-  [0.74, "Homes rise", "Owners build on their plots and the layout begins to fill with homes."],
-  [0.89, "A living community", "The finished layout: a gated neighbourhood of homes around its own park."],
-];
+const PHONE = "919844828248";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+const SECTIONS = [
+  { k: "The land", h: "Where it begins", p: "Every Samruddhi layout starts as open land, picked for its location, its road access and the way the area is growing.", li: ["Well-connected location", "Easy access from the main road"] },
+  { k: "Survey and marking", h: "Divided into plots", p: "The land is surveyed and marked into neat, equal plots with clear boundary lines, so you know exactly what is yours.", li: ["Clearly marked boundaries", "Regular, well-proportioned plots"] },
+  { k: "Roads and avenues", h: "Wide roads, tree-lined avenues", p: "Broad internal roads open every plot to the street, with rows of trees on both sides for shade and a calm, green feel.", li: ["Internal roads to every plot", "Avenue plantation"] },
+  { k: "Park and entrance", h: "A park at the heart, a gate at the front", p: "A landscaped central park with walking paths, street lights through the layout and a gated entrance for a safe, welcoming address.", li: ["Landscaped central park", "Street lighting", "Gated entrance"] },
+  { k: "Ready to build", h: "Ready for your dream home", p: "Each plot is marked, levelled and connected to the roads, ready for you to build the home you have imagined.", li: ["Levelled, ready-to-build plots", "Build to your own design"] },
+  { k: "The community", h: "Homes begin to fill the layout", p: "Families move in, gardens come up, and the layout turns into a neighbourhood with its own park, its own streets and its own life.", li: ["A real neighbourhood, not just plots", "Room to grow with your family"] },
+];
 
 export function openPlot(name, sub) {
   if (document.querySelector(".plotv")) return;
   const el = document.createElement("div");
   el.className = "plotv";
-  el.innerHTML = `<video muted playsinline preload="auto" src="${FILM}"></video>
-    <div class="plotv-veil"></div>
+  const msg = encodeURIComponent(`Hello Samruddhi Siri Infra, I would like to know more about the ${name} project.`);
+  el.innerHTML = `<div class="plotv-bg"><video muted playsinline preload="auto" src="${FILM}"></video><div class="plotv-veil"></div></div>
     <header><div><small>${esc(sub || "Project")}</small><h2>${esc(name)}</h2></div><button type="button" class="plotv-x" aria-label="Close">×</button></header>
-    <ol class="plotv-dots" aria-hidden="true">${STAGES.map(() => "<li></li>").join("")}</ol>
-    <div class="plotv-panel"><b class="plotv-n">01</b><div><small class="plotv-k"></small><h3 class="plotv-s"></h3><p class="plotv-d"></p></div></div>
-    <div class="plotv-hint">Scroll to build</div>
-    <div class="plotv-bar"><button type="button" class="plotv-play">Play</button><input type="range" min="0" max="1000" value="0" aria-label="Construction progress"><span class="plotv-pct">0%</span></div>
-    <div class="plotv-scroll"><div></div></div>`;
+    <ol class="plotv-dots" aria-hidden="true">${SECTIONS.map(() => "<li></li>").join("")}<li></li></ol>
+    <div class="plotv-scroll">
+      <section class="plotv-sec plotv-first"><div class="plotv-title"><small>${esc(sub || "Project")}</small><h1>${esc(name)}</h1><p>Scroll to watch this layout come to life.</p><i class="plotv-arrow">↓</i></div></section>
+      ${SECTIONS.map(({ k, h, p, li }, i) => `<section class="plotv-sec"><article class="plotv-card"><b>${String(i + 1).padStart(2, "0")}</b><small>${esc(k)}</small><h3>${esc(h)}</h3><p>${esc(p)}</p><ul>${li.map(x => `<li>${esc(x)}</li>`).join("")}</ul></article></section>`).join("")}
+      <section class="plotv-sec plotv-last"><article class="plotv-card wide"><small>What we offer</small><h3>${esc(name)}: your plot, your home</h3>
+        <p>A thoughtfully planned plotted layout from Samruddhi Siri Infra, with roads, greenery and a gated entrance already in place. You bring the dream; we have prepared the ground.</p>
+        <div class="plotv-grid">
+          <div><em>Plot sizes</em><span>30 × 40 ft · 30 × 50 ft · 40 × 60 ft, and custom sizes on request</span></div>
+          <div><em>Layout</em><span>Marked plots, wide internal roads, tree-lined avenues</span></div>
+          <div><em>Amenities</em><span>Central park, street lights, gated entrance</span></div>
+          <div><em>Build</em><span>Ready to build, to your own design</span></div>
+        </div>
+        <div class="plotv-cta"><a class="b1" href="https://wa.me/${PHONE}?text=${msg}" target="_blank" rel="noopener">Enquire on WhatsApp</a><a class="b2" href="tel:+${PHONE}">Call +91 98448 28248</a></div></article></section>
+    </div>`;
   document.body.append(el);
   document.documentElement.classList.add("plotv-open");
   const $ = q => el.querySelector(q);
-  const v = $("video"), sc = $(".plotv-scroll"), rg = $("input"), panel = $(".plotv-panel"), hint = $(".plotv-hint"),
-    nEl = $(".plotv-n"), kEl = $(".plotv-k"), sEl = $(".plotv-s"), dEl = $(".plotv-d"), pc = $(".plotv-pct"), pb = $(".plotv-play"),
-    dots = [...el.querySelectorAll(".plotv-dots li")];
-  let p = 0, idx = -1, raf = 0, auto = false, last = 0;
-  const apply = () => {
-    p = Math.min(1, Math.max(0, p));
-    if (v.duration) { const t = p * (v.duration - 0.05); if (Math.abs(v.currentTime - t) > 0.02) v.currentTime = t; }
-    let i = 0; STAGES.forEach(([a], k) => { if (p >= a) i = k; });
-    if (i !== idx) {
-      idx = i;
-      panel.classList.remove("in"); void panel.offsetWidth;
-      nEl.textContent = String(i + 1).padStart(2, "0");
-      kEl.textContent = `Stage ${i + 1} of ${STAGES.length}`;
-      sEl.textContent = STAGES[i][1]; dEl.textContent = STAGES[i][2];
-      panel.classList.add("in");
-      dots.forEach((d, k) => d.classList.toggle("on", k <= i));
-    }
-    hint.style.opacity = p > 0.04 ? 0 : 1;
-    pc.textContent = Math.round(p * 100) + "%"; rg.value = Math.round(p * 1000);
+  const hd = $("header > div"), v = $("video"), sc = $(".plotv-scroll"), dots = [...el.querySelectorAll(".plotv-dots li")], secs = [...el.querySelectorAll(".plotv-sec")];
+  let target = 0, cur = 0, raf = 0, dur = 0;
+  const progress = () => { const max = sc.scrollHeight - sc.clientHeight; return max > 0 ? Math.min(1, sc.scrollTop / (max * 0.84)) : 0; };
+  v.addEventListener("loadedmetadata", () => { dur = v.duration || 0; });
+  const loop = () => {
+    raf = requestAnimationFrame(loop);
+    target = progress();
+    hd.style.opacity = sc.scrollTop > innerHeight * 0.6 ? 1 : 0;
+    cur += (target - cur) * 0.16;
+    if (Math.abs(target - cur) < 0.0004) cur = target;
+    if (dur) { const t = cur * (dur - 0.05); if (Math.abs(v.currentTime - t) > 0.025 && !v.seeking) v.currentTime = t; }
   };
-  const setScroll = () => { sc.scrollTop = p * (sc.scrollHeight - sc.clientHeight); };
-  const stopAuto = () => { auto = false; pb.textContent = p >= 1 ? "Replay" : "Play"; };
-  sc.addEventListener("scroll", () => { if (auto) return; p = sc.scrollTop / Math.max(1, sc.scrollHeight - sc.clientHeight); apply(); });
-  ["wheel", "touchstart", "pointerdown"].forEach(ev => sc.addEventListener(ev, () => { if (auto) stopAuto(); }, { passive: true }));
-  rg.addEventListener("input", () => { stopAuto(); p = rg.value / 1000; setScroll(); apply(); });
-  const tick = ts => {
-    raf = requestAnimationFrame(tick);
-    if (!auto) return;
-    const dt = last ? Math.min(0.1, (ts - last) / 1000) : 0; last = ts;
-    p += dt / 26; if (p >= 1) { p = 1; stopAuto(); }
-    setScroll(); apply();
-  };
-  pb.onclick = () => { if (auto) { stopAuto(); return; } if (p >= 1) p = 0; auto = true; last = 0; pb.textContent = "Pause"; };
-  v.addEventListener("loadedmetadata", apply);
-  const close = () => { cancelAnimationFrame(raf); el.remove(); document.documentElement.classList.remove("plotv-open"); removeEventListener("keydown", key); };
-  const key = e => {
-    if (e.key === "Escape") close();
-    else if (["ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); stopAuto(); p = Math.min(1, p + 0.06); setScroll(); apply(); }
-    else if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); stopAuto(); p = Math.max(0, p - 0.06); setScroll(); apply(); }
-  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const i = secs.indexOf(e.target);
+    e.target.classList.toggle("on", e.isIntersecting);
+    if (e.isIntersecting) dots.forEach((d, k) => d.classList.toggle("on", k <= i));
+  }), { root: sc, threshold: 0.45 });
+  secs.forEach(s => io.observe(s));
+  const close = () => { cancelAnimationFrame(raf); io.disconnect(); el.remove(); document.documentElement.classList.remove("plotv-open"); removeEventListener("keydown", key); };
+  const key = e => { if (e.key === "Escape") close(); };
   addEventListener("keydown", key);
   $(".plotv-x").onclick = close;
-  apply(); raf = requestAnimationFrame(tick);
-  setTimeout(() => { if (p === 0) { auto = true; pb.textContent = "Pause"; } }, 900);
+  raf = requestAnimationFrame(loop);
+  sc.focus({ preventScroll: true });
 }

@@ -1,32 +1,44 @@
 .plotv-open{overflow:hidden}
 .plotv{position:fixed;inset:0;z-index:200;background:#07080b;color:#f4efe4;font-family:inherit}
-.plotv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.plotv-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,8,11,.65),transparent 22%,transparent 62%,rgba(7,8,11,.85))}
-.plotv header{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:22px clamp(18px,4vw,48px);z-index:3}
-.plotv header small{letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;color:#d8b25a}
-.plotv header h2{margin:.15rem 0 0;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(1.8rem,4vw,3rem)}
-.plotv-x{background:rgba(7,8,11,.5);border:1px solid rgba(255,255,255,.3);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.6rem;cursor:pointer}
-.plotv-n{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(3.4rem,9vw,7rem);line-height:.8;color:#d8b25a}
-.plotv-s{font-family:"Cormorant Garamond",serif;font-size:clamp(1.3rem,3vw,2.1rem)}
-.plotv-bar{position:absolute;left:clamp(18px,4vw,48px);right:clamp(18px,4vw,48px);bottom:28px;display:flex;gap:14px;align-items:center;z-index:3}
-.plotv-bar input{flex:1;accent-color:#d8b25a}
-.plotv-play{background:#d8b25a;color:#1a1408;border:0;border-radius:999px;padding:.55rem 1.1rem;font-weight:600;cursor:pointer}
-.plotv-pct{width:3ch;text-align:right;font-size:.85rem}
-.plotv-scroll{position:absolute;inset:70px 0 90px 0;overflow-y:scroll;z-index:2;scrollbar-width:none}
+.plotv-bg{position:fixed;inset:0}
+.plotv-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.13);transform-origin:0 0}
+.plotv-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,8,11,.72),rgba(7,8,11,.2) 55%,rgba(7,8,11,.1)),linear-gradient(180deg,rgba(7,8,11,.55),transparent 22%,transparent 70%,rgba(7,8,11,.6))}
+.plotv header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:20px clamp(18px,4vw,48px);z-index:4;pointer-events:none}
+.plotv header>div{opacity:0;transition:opacity .4s}
+.plotv header small{letter-spacing:.22em;text-transform:uppercase;font-size:.68rem;color:#d8b25a}
+.plotv header h2{margin:.1rem 0 0;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(1.3rem,2.6vw,1.9rem)}
+.plotv-x{pointer-events:auto;background:rgba(7,8,11,.55);border:1px solid rgba(255,255,255,.3);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.6rem;cursor:pointer;backdrop-filter:blur(6px)}
+.plotv-scroll{position:absolute;inset:0;overflow-y:auto;z-index:2;outline:0;scroll-snap-type:y proximity;scrollbar-width:none}
 .plotv-scroll::-webkit-scrollbar{display:none}
-.plotv-scroll div{height:700vh}
-.card[data-plot]{cursor:pointer}
-.card[data-plot] .cta{display:inline-block;margin-top:.8rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#d8b25a}
-
-.plotv-dots{position:absolute;right:clamp(14px,3vw,36px);top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;z-index:3}
+.plotv-sec{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:90px clamp(18px,6vw,90px);scroll-snap-align:start}
+.plotv-first{align-items:flex-end;padding-bottom:12vh}
+.plotv-title small{letter-spacing:.26em;text-transform:uppercase;font-size:.78rem;color:#d8b25a}
+.plotv-title h1{margin:.3rem 0 .6rem;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(3rem,9vw,7rem);line-height:.95}
+.plotv-title p{margin:0;font-size:1.05rem;opacity:.85}
+.plotv-arrow{display:block;margin-top:1.4rem;font-style:normal;font-size:1.6rem;color:#d8b25a;animation:plotv-bob 1.6s ease-in-out infinite}
+@keyframes plotv-bob{50%{transform:translateY(8px)}}
+.plotv-card{max-width:min(500px,100%);padding:clamp(20px,3vw,32px);border-radius:18px;background:rgba(7,8,11,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.plotv-sec.on .plotv-card{opacity:1;transform:none}
+.plotv-card b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:3rem;line-height:1;color:#d8b25a}
+.plotv-card small{display:block;margin-top:.5rem;letter-spacing:.2em;text-transform:uppercase;font-size:.68rem;color:#d8b25a}
+.plotv-card h3{margin:.3rem 0 .6rem;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.1}
+.plotv-card p{margin:0 0 .9rem;line-height:1.6;opacity:.9}
+.plotv-card ul{margin:0;padding:0;list-style:none;display:grid;gap:.4rem}
+.plotv-card li{padding-left:1.4rem;position:relative;font-size:.92rem;opacity:.9}
+.plotv-card li:before{content:"";position:absolute;left:0;top:.55em;width:.7rem;height:1px;background:#d8b25a}
+.plotv-card.wide{max-width:min(760px,100%)}
+.plotv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:1rem 0 1.4rem}
+.plotv-grid div{padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.plotv-grid em{display:block;font-style:normal;letter-spacing:.16em;text-transform:uppercase;font-size:.64rem;color:#d8b25a;margin-bottom:.3rem}
+.plotv-grid span{font-size:.92rem;line-height:1.5}
+.plotv-cta{display:flex;flex-wrap:wrap;gap:12px}
+.plotv-cta a{padding:.8rem 1.3rem;border-radius:999px;font-weight:600;text-decoration:none;font-size:.92rem}
+.plotv-cta .b1{background:#d8b25a;color:#1a1408}
+.plotv-cta .b2{border:1px solid rgba(255,255,255,.4);color:#fff}
+.plotv-last{padding-bottom:12vh}
+.plotv-dots{position:fixed;right:clamp(12px,2.5vw,32px);top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;z-index:4}
 .plotv-dots li{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
 .plotv-dots li.on{background:#d8b25a;box-shadow:0 0 0 4px rgba(216,178,90,.2)}
-.plotv-panel{position:absolute;left:clamp(18px,4vw,48px);bottom:104px;max-width:min(520px,calc(100vw - 36px));display:flex;gap:18px;align-items:flex-start;padding:20px 24px;border-radius:16px;background:rgba(7,8,11,.58);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);z-index:3;pointer-events:none;opacity:0}
-.plotv-panel.in{animation:plotv-in .6s ease forwards}
-@keyframes plotv-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.plotv-n{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2.6rem,6vw,4.2rem);line-height:.9;color:#d8b25a}
-.plotv-k{display:block;letter-spacing:.2em;text-transform:uppercase;font-size:.66rem;color:#d8b25a;opacity:.9}
-.plotv-s{margin:.25rem 0 .4rem;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(1.4rem,3vw,2rem)}
-.plotv-d{margin:0;font-size:.95rem;line-height:1.55;opacity:.88}
-.plotv-hint{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);z-index:3;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;opacity:.8;transition:opacity .4s;pointer-events:none;display:none}
-@media (max-width:640px){.plotv-panel{bottom:92px;padding:14px 16px;gap:12px}.plotv-d{font-size:.85rem}.plotv-dots{display:none}}
+.card[data-plot]{cursor:pointer}
+.card[data-plot] .cta{display:inline-block;margin-top:.8rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#d8b25a}
+@media (max-width:700px){.plotv-sec{align-items:flex-end;padding:90px 16px 7vh}.plotv-grid{grid-template-columns:1fr}.plotv-dots{display:none}.plotv-veil{background:linear-gradient(180deg,rgba(7,8,11,.5),transparent 25%,transparent 45%,rgba(7,8,11,.55))}}

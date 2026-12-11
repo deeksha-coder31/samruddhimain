@@ -1,5 +1,5 @@
 // All editable content is here.
-export const CONTACT = { Phone: "+91 98448 28248", WhatsApp: "+91 98448 28248", Email: "", Address: "No. 1/21, 1st Floor, Sri Ramanamaharshi Road, Rajmahal Vilas Extension, Sadashivanagar, Bengaluru, Karnataka – 560080" };
+export const CONTACT = { Phone: "+91 98448 28248", WhatsApp: "+91 98448 28248", Email: "admin@samruddhisiriinfra.com", Address: "No. 1/21, 1st Floor, Sri Ramanamaharshi Road, Rajmahal Vilas Extension, Sadashivanagar, Bengaluru, Karnataka – 560080" };
 
 // Product pages. Sharp photos go in public/photos/<photo>.jpg and appear automatically.
 export const INFO = {
