@@ -8,9 +8,9 @@
 .plotv header small{letter-spacing:.22em;text-transform:uppercase;font-size:.68rem;color:#d8b25a}
 .plotv header h2{margin:.1rem 0 0;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(1.3rem,2.6vw,1.9rem)}
 .plotv-x{pointer-events:auto;background:rgba(7,8,11,.55);border:1px solid rgba(255,255,255,.3);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.6rem;cursor:pointer;backdrop-filter:blur(6px)}
-.plotv-scroll{position:absolute;inset:0;overflow-y:auto;z-index:2;outline:0;scroll-snap-type:y proximity;scrollbar-width:none}
+.plotv-scroll{position:absolute;inset:0;overflow-y:auto;z-index:2;outline:0;scrollbar-width:none}
 .plotv-scroll::-webkit-scrollbar{display:none}
-.plotv-sec{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:90px clamp(18px,6vw,90px);scroll-snap-align:start}
+.plotv-sec{min-height:85vh;min-height:85svh;display:flex;align-items:center;padding:90px clamp(18px,6vw,90px)}
 .plotv-first{align-items:flex-end;padding-bottom:12vh}
 .plotv-title small{letter-spacing:.26em;text-transform:uppercase;font-size:.78rem;color:#d8b25a}
 .plotv-title h1{margin:.3rem 0 .6rem;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(3rem,9vw,7rem);line-height:.95}
